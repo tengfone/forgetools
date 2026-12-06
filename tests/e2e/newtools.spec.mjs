@@ -69,6 +69,14 @@ describe('New tools', () => {
     });
   }
 
+  it('Markdown Preview renders the sample heading, emphasis and link', async () => {
+    await open('markdownPreview');
+    await $('#md-sample').click();
+    await expect($('#md-preview h1')).toHaveText('Release notes');
+    await expect($('#md-preview strong')).toHaveText('Fuzzy search');
+    await expect($('#md-preview a')).toHaveAttribute('href', 'https://example.com');
+  });
+
   it('token counter: Sample fills the estimate', async () => {
     await open('tokenCounter');
     await $('#tok-sample').click();
