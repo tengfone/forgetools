@@ -1,6 +1,6 @@
 {
   "name": "forgetools",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Offline developer utilities in one small desktop app (Tauri)",
   "repository": {
     "type": "git",
