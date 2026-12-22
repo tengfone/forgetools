@@ -44,3 +44,14 @@ describe('golden parity v0.2.1', () => {
     for (const s of g.svg) expect(await optimizeSvg(s.input)).toBe(s.output);
   });
 });
+
+describe('optimizeSvg', () => {
+  it('matches <style> selectors and inlines them', async () => {
+    const out = await optimizeSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg"><style>g > .a[id="x"]{fill:red}</style><g><path id="x" class="a" d="M0 0h5v5z"/><path d="M9 9h5v5z"/></g></svg>',
+    );
+    expect(out).not.toContain('<style>');
+    expect(out).toMatch(/<path d="M0 0h5v5z"[^>]*fill:\s*red/);
+    expect(out.match(/red/g)).toHaveLength(1);
+  });
+});

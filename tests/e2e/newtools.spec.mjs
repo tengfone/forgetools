@@ -58,6 +58,7 @@ describe('New tools', () => {
     ['toolSchema', 'tsch', /"name": "search_flights"[\s\S]*"enum"/],
     ['redactor', 'red', /<API_KEY_1>[\s\S]*<EMAIL_1> or <PHONE_1>/],
     ['mcpConfig', 'mcp', /"mcpServers"[\s\S]*server-github/],
+    ['svgOptimizer', 'svg', /^<svg [^>]*><circle [^>]*fill="#72cd42"[^>]*\/><\/svg>$/],
   ];
 
   for (const [id, p, re, out] of CASES) {
