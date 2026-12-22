@@ -77,6 +77,14 @@ describe('New tools', () => {
     await expect($('#md-preview a')).toHaveAttribute('href', 'https://example.com');
   });
 
+  it('svg optimizer: inlines styles matched by a CSS selector', async () => {
+    await open('svgOptimizer');
+    await $('#svg-input').setValue(
+      '<svg xmlns="http://www.w3.org/2000/svg"><style>g > .a:not(.b){fill:blue}</style><g><path class="a" d="M0 0h1v2H0z"/></g></svg>',
+    );
+    await expect($('#svg-output')).toHaveValue(/<path[^>]*style="fill:#00f"/, { wait: 15000 });
+    await expect($('#statusBar')).not.toHaveElementClass('is-error');
+  });
   it('token counter: Sample fills the estimate', async () => {
     await open('tokenCounter');
     await $('#tok-sample').click();

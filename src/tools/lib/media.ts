@@ -243,6 +243,6 @@ export async function generateBarcode(text: string, options: BarcodeGenerateOpti
 // ── SVG ─────────────────────────────────────────────────────────────────────
 export async function optimizeSvg(svg: string): Promise<string> {
   const input = requireString(svg, 'SVG', 20 * 1024 * 1024);
-  const { optimize } = await import('svgo/dist/svgo.browser.js');
+  const { optimize } = await import('svgo/lib/svgo.js');
   return optimize(input).data;
 }
