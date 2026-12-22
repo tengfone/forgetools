@@ -112,14 +112,20 @@ export function setupCommandPalette(): void {
     nav.openTool(item.tool.id);
   };
 
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (isOpen()) close();
-      else if (!state.currentTool && !document.querySelector('.settings-overlay.visible')) focusHomeSearch();
-      else open();
-    }
-  });
+  // Capture phase: a focused Monaco editor treats Ctrl+K as the start of a chord and stops the event.
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isOpen()) close();
+        else if (!state.currentTool && !document.querySelector('.settings-overlay.visible')) focusHomeSearch();
+        else open();
+      }
+    },
+    true,
+  );
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
